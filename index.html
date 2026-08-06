@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChillBee</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    html { scroll-behavior: smooth; }
+
+    /* ===== Homepage only ===== */
+    .hero {
+      position: relative; z-index: 10;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 60px 80px 160px;       min-height: 760px;
+    }
+    .hero-content { max-width: 720px; text-align: center; }
+    .hero-content h1 { font-size: 120px; line-height: 1.05; font-weight: 800; letter-spacing: -1px; }
+    .hero-content h1 span {
+      display: block; font-size: 130px;
+      background: linear-gradient(135deg, #facc15, #f59e0b);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .zzz {
+      display: inline-block; font-size: 28px; font-weight: 700; color: #facc15;
+      transform: rotate(-12deg); margin-left: 8px; vertical-align: super;
+    }
+    .hero-content p { margin: 24px 0 36px 140px; font-size: 17px; line-height: 1.7; opacity: 0.8; max-width: 400px; text-align: center; }
+    .buttons { display: flex; gap: 16px; justify-content: center; }
+
+    .hero-image { position: relative; flex-shrink: 0; width: 900px; height: 900px; }
+    .character-wrap {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .character-wrap img {
+      width: 100%; height: 100%; object-fit: contain;
+      filter: drop-shadow(0 20px 40px rgba(0,0,0,0.5));
+    }
+
+    .bee {
+      position: absolute; font-size: 36px; animation: float 3s ease-in-out infinite;
+      z-index: 5;
+    }
+    .bee-1 { top: 60px; right: 60px; }
+    .bee-2 { top: 200px; right: 40px; animation-delay: 0.8s; font-size: 28px; }
+    .bee-3 { bottom: 160px; right: 70px; animation-delay: 1.5s; font-size: 32px; }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-18px); } }
+
+    .heart-bubble {
+      position: absolute; background: rgba(255,255,255,0.15);
+      border-radius: 20px; padding: 10px 14px; font-size: 22px;
+      backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2);
+      z-index: 5;
+    }
+    .heart-bubble-1 { top: 100px; right: -20px; }
+
+    .deco { position: absolute; z-index: 5; }
+    .guitar {
+      top: 40px; left: 20px; font-size: 60px;
+      transform: rotate(-25deg);
+      filter: drop-shadow(0 8px 16px rgba(0,0,0,0.4));
+    }
+    .gamepad {
+      bottom: 40px; right: 40px; font-size: 56px;
+      filter: drop-shadow(0 8px 16px rgba(0,0,0,0.4));
+    }
+    .drink {
+      bottom: 120px; right: 20px; font-size: 48px;
+      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.4));
+    }
+    .speaker {
+      right: -30px; top: 50%; font-size: 44px;
+      transform: translateY(-50%);
+      filter: drop-shadow(0 8px 16px rgba(0,0,0,0.4));
+    }
+
+    .stats { position: relative; z-index: 10; display: flex; gap: 16px; padding: 0 60px 60px; }
+    .stat-item {
+      display: flex; align-items: center; gap: 12px;
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+      padding: 12px 18px; border-radius: 50px; backdrop-filter: blur(10px);
+    }
+    .stat-icon { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+    .stat-icon.level { background: rgba(250,204,21,0.15); }
+    .stat-icon.games { background: rgba(99,102,241,0.15); }
+    .stat-icon.friends { background: rgba(168,85,247,0.15); }
+    .stat-icon.mood { background: rgba(245,158,11,0.2); }
+    .stat-text { display: flex; flex-direction: column; }
+    .stat-label { font-size: 10px; opacity: 0.7; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+    .stat-value { font-size: 18px; font-weight: 800; letter-spacing: 0.5px; }
+
+    /* ===== Merged sections ===== */
+    .section { position: relative; z-index: 10; padding: 80px 60px; }
+    .section-head { margin-bottom: 50px; }
+    .section-head h2 { font-size: 56px; font-weight: 800; letter-spacing: -1px; line-height: 1.1; }
+    .section-head h2 span {
+      background: linear-gradient(135deg, #facc15, #f59e0b);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .section-head p { margin-top: 14px; opacity: 0.75; font-size: 16px; max-width: 520px; line-height: 1.7; }
+
+    .avatar-big img {
+      width: 100%; height: 100%; object-fit: cover; border-radius: 50%;
+    }
+
+    @media (max-width: 1024px) {
+      .hero { flex-direction: column; text-align: center; padding: 40px 30px 60px; }
+      .hero-content h1 { font-size: 88px; }
+      .hero-content h1 span { font-size: 96px; }
+      .hero-content p { margin: 20px auto 30px; }
+      .buttons { justify-content: center; }
+      .hero-image { width: 680px; height: 680px; margin-top: 30px; }
+      .stats { flex-wrap: wrap; justify-content: center; padding: 0 30px 40px; gap: 12px; }
+      .heart-bubble, .deco { display: none; }
+      .section { padding: 60px 30px; }
+      .section-head h2 { font-size: 40px; }
+    }
+    @media (max-width: 640px) {
+      .hero-content h1 { font-size: 64px; }
+      .hero-content h1 span { font-size: 72px; }
+      .hero-image { width: 500px; height: 500px; }
+      .section-head h2 { font-size: 34px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="preloader" class="preloader">
+    <div class="preloader-text">Keju Unuy <span>zzz</span></div>
+  </div>
+
+  <div id="progressBar" class="progress-bar"></div>
+
+  <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">🌙</button>
+
+  <div class="bg-blob blob-1"></div>
+  <div class="bg-blob blob-2"></div>
+  <div class="bg-blob blob-3"></div>
+
+  <div class="stars">
+    <span class="star" style="top:15%;left:10%;animation-delay:0s;">✦</span>
+    <span class="star" style="top:25%;left:30%;animation-delay:0.5s;">✦</span>
+    <span class="star" style="top:10%;right:20%;animation-delay:1s;">✦</span>
+    <span class="star" style="top:40%;left:5%;animation-delay:1.5s;">✦</span>
+    <span class="star" style="top:20%;right:40%;animation-delay:0.8s;">✦</span>
+    <span class="star" style="top:60%;left:15%;animation-delay:0.3s;">✦</span>
+  </div>
+
+  <header>
+    <div class="logo">
+      <div class="logo-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="12" r="10" fill="#1a1a2e"/>
+          <circle cx="12" cy="12" r="7" fill="#facc15"/>
+          <circle cx="9" cy="10" r="1.2" fill="#1a1a2e"/>
+          <circle cx="15" cy="10" r="1.2" fill="#1a1a2e"/>
+          <path d="M10 14 Q12 16 14 14" stroke="#1a1a2e" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <span>ChillBee</span>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#home" class="active">HOME</a></li>
+        <li><a href="#about">ABOUT</a></li>
+        <li><a href="#gallery">GALLERY</a></li>
+        <li><a href="#items">ITEMS</a></li>
+        <li><a href="#contact">CONTACT</a></li>
+      </ul>
+    </nav>
+    <div class="hamburger"><span></span><span></span><span></span></div>
+  </header>
+
+  <!-- ===== HOME ===== -->
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <h1>
+        Chill Vibes
+        <span>Only</span>
+        <span class="zzz">zZz</span>
+      </h1>
+      <p>Bermain Roblox dengan santai dan menikmati setiap petualangan.</p>
+      <div class="buttons">
+        <button class="btn btn-primary" onclick="document.getElementById('about').scrollIntoView()">EXPLORE ME</button>
+        <button class="btn btn-outline" onclick="document.getElementById('gallery').scrollIntoView()">GALLERY</button>
+      </div>
+    </div>
+
+    <div class="hero-image">
+      <div class="deco guitar">🎸</div>
+      <div class="deco gamepad">🎮</div>
+      <div class="deco drink">🥤</div>
+      <div class="deco speaker">🔊</div>
+
+      <div class="character-wrap"><img src="assets/keju.png" alt="Keju"></div>
+
+      <div class="bee bee-1">🐝</div>
+      <div class="bee bee-2">🐝</div>
+      <div class="bee bee-3">🐝</div>
+      <div class="heart-bubble heart-bubble-1">💛</div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS MARQUEE ===== -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>💛 "Chill banget, vibes-nya nyata!"</span>
+      <span>🐝 "Hive paling santai se-Roblox"</span>
+      <span>🌟 "Ketemu teman baru tiap hari"</span>
+      <span>🎮 "Mainnya santai, tawanya banyak"</span>
+      <span>💛 "Keju Unuy = rumah kedua"</span>
+      <span>🥤 "Ngobrol sambil afk, best feeling"</span>
+      <span>✨ "Respectful & fun, no toxicity"</span>
+      <span>🎸 "Late night hangout paling oke"</span>
+      <span>💛 "Chill banget, vibes-nya nyata!"</span>
+      <span>🐝 "Hive paling santai se-Roblox"</span>
+      <span>🌟 "Ketemu teman baru tiap hari"</span>
+      <span>🎮 "Mainnya santai, tawanya banyak"</span>
+      <span>💛 "Keju Unuy = rumah kedua"</span>
+      <span>🥤 "Ngobrol sambil afk, best feeling"</span>
+      <span>✨ "Respectful & fun, no toxicity"</span>
+      <span>🎸 "Late night hangout paling oke"</span>
+    </div>
+  </div>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about" class="section">
+    <div class="section-head">
+      <span class="eyebrow">WHO WE ARE</span>
+      <h2>About <span>Keju Unuy</span></h2>
+      <p>Lebih dari sekadar komunitas—ini markas para penikmat vibes, di mana setiap pixel punya cerita.</p>
+    </div>
+
+    <div class="about-wrap">
+      <div class="avatar-ring">
+        <div class="avatar-big"><img src="assets/keju.png" alt="Keju"></div>
+        <span class="avatar-badge">🐝</span>
+      </div>
+      <div class="about-text">
+        <p class="lead">Keju Unuy bukan komunitas biasa. Kami adalah kumpulan penjelajah Roblox yang nggak peduli sama leaderboard—yang kami kejar adalah tawa, koneksi, dan momen-momen kecil yang bikin hari berasa ringan. Di sini, menang itu bonus, tapi vibes-nya wajib.</p>
+        <p>Dari roleplay tenggelam di dunia fantasi sampai eksplorasi map tersembunyi yang nggak ada di tutorial mana pun, kami nikmati semuanya dengan santai dan secangkir kopi (atau minuman bersoda 🥤). Masuk, lepas penat, dan jadi bagian dari hive yang chill tapi gak pernah membosankan.</p>
+        <div class="about-stats">
+          <div class="about-stat"><span class="ic">🏆</span><strong data-count="999">0</strong><span>Level</span></div>
+          <div class="about-stat"><span class="ic">🎮</span><strong data-count="50" data-suffix="+">0</strong><span>Games</span></div>
+          <div class="about-stat"><span class="ic">👥</span><strong data-count="30" data-suffix="+">0</strong><span>Friends</span></div>
+          <div class="about-stat"><span class="ic">📅</span><strong data-count="2021">0</strong><span>Since</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-head" style="margin-top:60px;">
+      <h2 style="font-size:42px;">Our <span>Story</span></h2>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card"><h4>2021 · The First Buzz</h4><p>Keju Unuy dimulai dari grup kecil teman yang suka nongkrong main Roblox tanpa target serius.</p></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card"><h4>2023 · Growing the Hive</h4><p>Komunitas berkembang jadi 30+ teman dengan event mingguan yang santai dan seru.</p></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card"><h4>2026 · Chill Forever</h4><p>Hingga kini, vibes tetap sama: chill, respectful, dan penuh tawa.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GALLERY ===== -->
+  <section id="gallery" class="section">
+    <div class="section-head">
+      <h2>Our <span>Gallery</span></h2>
+      <p>Kumpulan momen chill, screenshot seru, dan petualangan bersama hive Keju Unuy.</p>
+    </div>
+
+    <div class="filters">
+      <button class="filter active">All</button>
+      <button class="filter">Roblox</button>
+      <button class="filter">Hangout</button>
+      <button class="filter">Events</button>
+    </div>
+
+    <div class="gallery" id="galleryGrid"></div>
+  </section>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <button class="lb-close" id="lbClose" aria-label="Close">✕</button>
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous">‹</button>
+    <img id="lbImg" src="" alt="" />
+    <button class="lb-nav lb-next" id="lbNext" aria-label="Next">›</button>
+  </div>
+
+  <!-- ===== ITEMS ===== -->
+  <section id="items" class="section">
+    <div class="section-head">
+      <h2>Chill <span>Items</span></h2>
+      <p>Koleksi avatar, aksesoris, dan item eksklusif untuk vibes chill kamu di Roblox.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card"><div class="card-img">🐝</div><h3>Bee Keeper Hat</h3><p class="muted">Topi lebah ikonik Keju Unuy.</p><span class="badge">Owned</span></div>
+      <div class="card"><div class="card-img">😴</div><h3>Sleepy Onesie</h3><p class="muted">Piyama nyaman untuk afk mode.</p><span class="badge">Owned</span></div>
+      <div class="card"><div class="card-img">🥤</div><h3>Soda Chill Cup</h3><p class="muted">Minuman bersoda beraksi.</p><span class="badge blue">Rare</span></div>
+      <div class="card"><div class="card-img">🎸</div><h3>Chill Guitar</h3><p class="muted">Main musik santai di lobby.</p><span class="badge purple">Legendary</span></div>
+      <div class="card"><div class="card-img">🔊</div><h3>Boombox Vibes</h3><p class="muted">Speaker untuk chill party.</p><span class="badge">Owned</span></div>
+      <div class="card"><div class="card-img">💛</div><h3>Heart Aura</h3><p class="muted">Aura hati mengelilingi kamu.</p><span class="badge blue">Rare</span></div>
+      <div class="card"><div class="card-img">🌟</div><h3>Star Trail</h3><p class="muted">Jejak bintang di mana pun pergi.</p><span class="badge purple">Legendary</span></div>
+      <div class="card"><div class="card-img">🍕</div><h3>Pizza Pet</h3><p class="muted">Hewan peliharaan pizza lucu.</p><span class="badge">Owned</span></div>
+      <div class="card"><div class="card-img">🎮</div><h3>Gamepad Backpack</h3><p class="muted">Tas controller untuk gamer.</p><span class="badge blue">Rare</span></div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact" class="section">
+    <div class="section-head">
+      <h2>Get in <span>Touch</span></h2>
+      <p>Punya pertanyaan atau mau gabung ke hive Keju Unuy? Kirim pesan atau hubungi kami lewat kanal di bawah.</p>
+    </div>
+
+    <div class="contact-wrap">
+      <form class="contact-form" onsubmit="event.preventDefault(); alert('Pesan terkirim! Kami akan balas segera 💛');">
+        <input type="text" placeholder="Nama kamu" required />
+        <input type="email" placeholder="Email kamu" required />
+        <textarea placeholder="Tulis pesan kamu..." required></textarea>
+        <button type="submit" class="btn btn-primary" style="align-self:flex-start;">SEND MESSAGE</button>
+      </form>
+
+      <div class="contact-info">
+        <div class="info-card">
+          <div class="ic">💬</div>
+          <div><span>Discord</span><strong>keju_unuy</strong></div>
+        </div>
+        <div class="info-card">
+          <div class="ic">🎮</div>
+          <div><span>Roblox</span><strong>@keju_unus</strong></div>
+        </div>
+        <div class="info-card">
+          <div class="ic">✉️</div>
+          <div><span>Email</span><strong>Kejuunuy@gmail.com</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>© 2026 Keju Unuy · Chill Vibes Only zZz</footer>
+
+  <!-- Background music -->
+  <button id="musicToggle" class="music-toggle" aria-label="Toggle music" aria-pressed="false">
+    <span class="music-ic">🎵</span><span class="music-state">Music Off</span>
+  </button>
+  <audio id="bgm" preload="auto"></audio>
+
+  <button id="toTop" class="to-top" aria-label="Scroll to top">↑</button>
+
+  <script>
+    // Scrollspy: highlight active nav
+    const sections = ['home', 'about', 'gallery', 'items', 'contact'].map(id => document.getElementById(id));
+    const navLinks = document.querySelectorAll('nav a');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(a => a.classList.remove('active'));
+          const active = document.querySelector('nav a[href="#' + entry.target.id + '"]');
+          if (active) active.classList.add('active');
+        }
+      });
+    }, { threshold: 0.5 });
+
+    sections.forEach(s => s && observer.observe(s));
+
+    // ===== Mobile menu =====
+    const hamburger = document.querySelector('.hamburger');
+    const navEl = document.querySelector('nav');
+    if (hamburger && navEl) {
+      hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('active');
+        navEl.classList.toggle('nav-open');
+      });
+      navEl.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        navEl.classList.remove('nav-open');
+      }));
+    }
+
+    // ===== Gallery build =====
+    const galleryFiles = [
+      "8693022973_111384277766851_1760020058850.jpg",
+      "8693022973_111384277766851_1760020088449.jpg",
+      "8693022973_111384277766851_1760020405816.jpg",
+      "8693022973_125120947450717_1765556517083.jpg",
+      "8693022973_94274273615764_1768236699883.jpg",
+      "8693022973_94274273615764_1768236772719.jpg",
+      "RobloxScreenShot20250801_145453129.jpg",
+      "RobloxScreenShot20250801_145501267.jpg",
+      "RobloxScreenShot20250803_214818912.jpg",
+      "RobloxScreenShot20250808_132746305.jpg",
+      "RobloxScreenShot20250826_224211983.jpg",
+      "RobloxScreenShot20250904_225035610.jpg",
+      "RobloxScreenShot20250910_223756988.jpg",
+      "RobloxScreenShot20250910_223829503.jpg",
+      "RobloxScreenShot20250911_225814981.jpg",
+      "RobloxScreenShot20250911_230745253.jpg",
+      "RobloxScreenShot20250913_003324676.jpg",
+      "RobloxScreenShot20250914_215717181.jpg",
+      "RobloxScreenShot20250914_220635475.jpg",
+      "RobloxScreenShot20250918_222914574.jpg",
+      "RobloxScreenShot20250918_223058148.jpg",
+      "RobloxScreenShot20250918_223627509.jpg",
+      "RobloxScreenShot20250918_223724441.jpg",
+      "RobloxScreenShot20250922_215951745.jpg",
+      "RobloxScreenShot20250922_215959291.jpg",
+      "RobloxScreenShot20250924_225836047.jpg",
+      "RobloxScreenShot20250924_225838441.jpg",
+      "RobloxScreenShot20250928_210753287.jpg",
+      "RobloxScreenShot20250928_212459336.jpg",
+      "RobloxScreenShot20250928_212541283.jpg",
+      "RobloxScreenShot20251003_221842482.jpg",
+      "RobloxScreenShot20251003_230220627.jpg",
+      "RobloxScreenShot20251003_233856374.jpg",
+      "RobloxScreenShot20251005_212823061.jpg",
+      "RobloxScreenShot20251006_234547752.jpg",
+      "RobloxScreenShot20251006_235259786.jpg",
+      "RobloxScreenShot20251007_214105518.jpg",
+      "RobloxScreenShot20251007_224922928.jpg",
+      "RobloxScreenShot20251007_225203941.jpg",
+      "RobloxScreenShot20251007_225858111.jpg",
+      "RobloxScreenShot20251007_225936261.jpg",
+      "RobloxScreenShot20251010_211216082.jpg",
+      "RobloxScreenShot20251012_210926788.jpg",
+      "RobloxScreenShot20251020_223036825.jpg",
+      "RobloxScreenShot20251021_214953967.jpg",
+      "RobloxScreenShot20251021_215204436.jpg",
+      "RobloxScreenShot20251021_222714267.jpg",
+      "RobloxScreenShot20251021_223027367.jpg",
+      "RobloxScreenShot20251021_223926042.jpg",
+      "RobloxScreenShot20251022_203509419.jpg",
+      "RobloxScreenShot20251023_224535783.jpg",
+      "RobloxScreenShot20251023_224618133.jpg",
+      "RobloxScreenShot20251023_225237042.jpg",
+      "RobloxScreenShot20251023_225601820.jpg",
+      "RobloxScreenShot20251023_232923060.jpg",
+      "RobloxScreenShot20251023_233050207.jpg",
+      "RobloxScreenShot20251023_233117690.jpg",
+      "RobloxScreenShot20251023_233233377.jpg",
+      "RobloxScreenShot20251023_233343005.jpg",
+      "RobloxScreenShot20251026_222204216.jpg",
+      "RobloxScreenShot20251028_000141453.jpg",
+      "RobloxScreenShot20251028_211626858.jpg",
+      "RobloxScreenShot20251029_223844757.jpg",
+      "RobloxScreenShot20251103_223305365.jpg",
+      "RobloxScreenShot20251103_223447019.jpg",
+      "RobloxScreenShot20251103_223457861.jpg",
+      "RobloxScreenShot20251103_223513882.jpg",
+      "RobloxScreenShot20251103_223713924.jpg",
+      "RobloxScreenShot20251109_222904796.jpg",
+      "RobloxScreenShot20251109_223008710.jpg",
+      "RobloxScreenShot20251109_233441082.jpg",
+      "RobloxScreenShot20251109_233537353.jpg",
+      "RobloxScreenShot20251111_200310764.jpg",
+      "RobloxScreenShot20251111_200342624.jpg",
+      "RobloxScreenShot20251111_201012541.jpg",
+      "RobloxScreenShot20251111_205529991.jpg",
+      "RobloxScreenShot20251111_210119661.jpg",
+      "RobloxScreenShot20251111_210259812.jpg",
+      "RobloxScreenShot20251112_214509351.jpg",
+      "RobloxScreenShot20251112_214533394.jpg",
+      "RobloxScreenShot20251121_233238427.jpg",
+      "RobloxScreenShot20251121_233332011.jpg",
+      "RobloxScreenShot20251122_223314089.jpg",
+      "RobloxScreenShot20251122_223404838.jpg",
+      "RobloxScreenShot20251122_223449020.jpg",
+      "RobloxScreenShot20251125_220315752.jpg",
+      "RobloxScreenShot20251125_225359715.jpg",
+      "RobloxScreenShot20251125_225513566.jpg",
+      "RobloxScreenShot20251126_230318631.jpg",
+      "RobloxScreenShot20251128_223532492.jpg",
+      "RobloxScreenShot20251128_223545525.jpg",
+      "RobloxScreenShot20251130_215745643.jpg",
+      "RobloxScreenShot20251201_213006073.jpg",
+      "RobloxScreenShot20251201_213033399.jpg",
+      "RobloxScreenShot20251203_213248402.jpg",
+      "RobloxScreenShot20251203_213621948.jpg",
+      "RobloxScreenShot20251203_213632367.jpg",
+      "RobloxScreenShot20251203_223903161.jpg",
+      "RobloxScreenShot20251203_225658757.jpg",
+      "RobloxScreenShot20251203_225712562.jpg",
+      "RobloxScreenShot20251207_222012471.jpg",
+      "RobloxScreenShot20251207_222453101.jpg",
+      "RobloxScreenShot20251219_220534602.jpg",
+      "RobloxScreenShot20251219_220956696.jpg",
+      "RobloxScreenShot20251222_222045954.jpg",
+      "RobloxScreenShot20260104_230856667.jpg",
+      "RobloxScreenShot20260104_231056921.jpg",
+      "RobloxScreenShot20260104_231137996.jpg",
+      "RobloxScreenShot20260105_231504510.jpg",
+      "RobloxScreenShot20260112_224821030.jpg",
+      "RobloxScreenShot20260117_215653472.jpg",
+      "RobloxScreenShot20260204_224814175.jpg",
+      "RobloxScreenShot20260214_000811006.jpg",
+      "RobloxScreenShot20260729_224156743.jpg",
+      "RobloxScreenShot20260729_231753536.jpg"
+    ];
+    const catLabel = { roblox: "Roblox", hangout: "Hangout", events: "Events" };
+    const bulan = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+    function parseDate(name) {
+      const m = name.match(/(\d{4})(\d{2})(\d{2})/);
+      return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
+    }
+    function fmt(d) { return d.getDate() + ' ' + bulan[d.getMonth()] + ' ' + d.getFullYear(); }
+    function getCat(name) {
+      if (name.startsWith('8693022973_')) return 'events';
+      const d = parseDate(name);
+      if (d && (d.getDay() === 0 || d.getDay() === 6)) return 'hangout';
+      return 'roblox';
+    }
+    const grid = document.getElementById('galleryGrid');
+    const photoEls = [];
+    galleryFiles.forEach((f, i) => {
+      const cat = getCat(f);
+      const d = parseDate(f);
+      const title = cat === 'events' ? 'Momen Bareng' : (d ? fmt(d) : 'Keju Unuy');
+      const fig = document.createElement('figure');
+      fig.className = 'photo';
+      fig.dataset.cat = cat;
+      fig.innerHTML = '<img src="img/' + f + '" loading="lazy" alt="' + title + ' - Keju Unuy"><figcaption><span class="ph-cat">' + catLabel[cat] + '</span><h4>' + title + '</h4></figcaption>';
+      grid.appendChild(fig);
+      photoEls.push(fig);
+    });
+
+    // Scroll reveal
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach((e, idx) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('show'), (e.target.dataset.i % 8) * 60);
+          revealObs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.05 });
+    photoEls.forEach((el, i) => { el.dataset.i = i; revealObs.observe(el); });
+
+    // Filter
+    const filters = document.querySelectorAll('.filter');
+    let visible = photoEls.slice();
+    filters.forEach(f => f.addEventListener('click', () => {
+      filters.forEach(x => x.classList.remove('active'));
+      f.classList.add('active');
+      const cat = f.textContent.trim().toLowerCase();
+      visible = [];
+      photoEls.forEach(el => {
+        const match = cat === 'all' || el.dataset.cat === cat;
+        el.classList.toggle('hide', !match);
+        if (match) visible.push(el);
+      });
+    }));
+
+    // Lightbox
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    let lbIndex = 0;
+    function openLb(i) {
+      lbIndex = i;
+      lbImg.src = visible[lbIndex].querySelector('img').src;
+      lb.classList.add('open');
+    }
+    function closeLb() { lb.classList.remove('open'); }
+    function step(d) {
+      lbIndex = (lbIndex + d + visible.length) % visible.length;
+      lbImg.src = visible[lbIndex].querySelector('img').src;
+    }
+    photoEls.forEach((el, i) => el.addEventListener('click', () => {
+      const vi = visible.indexOf(el);
+      openLb(vi < 0 ? 0 : vi);
+    }));
+    document.getElementById('lbClose').addEventListener('click', closeLb);
+    document.getElementById('lbPrev').addEventListener('click', () => step(-1));
+    document.getElementById('lbNext').addEventListener('click', () => step(1));
+    lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
+    document.addEventListener('keydown', (e) => {
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLb();
+      if (e.key === 'ArrowLeft') step(-1);
+      if (e.key === 'ArrowRight') step(1);
+    });
+
+    // ===== Background music (local playlist) =====
+    const bgm = document.getElementById('bgm');
+    const musicToggle = document.getElementById('musicToggle');
+    const musicState = musicToggle.querySelector('.music-state');
+    const tracks = ['music/y.mp3', 'music/z.mp3'];
+    let trackIdx = 0;
+    bgm.volume = 0.5;
+    bgm.src = tracks[trackIdx];
+    bgm.load();
+
+    const setOn = (on) => {
+      musicState.textContent = on ? 'Music On' : 'Music Off';
+      musicToggle.setAttribute('aria-pressed', on ? 'true' : 'false');
+    };
+
+    const startPlayback = () => {
+      if (!bgm.paused) return true;
+      bgm.play().then(() => setOn(true)).catch(() => {});
+      return !bgm.paused;
+    };
+
+    bgm.addEventListener('ended', () => {
+      trackIdx = (trackIdx + 1) % tracks.length;
+      bgm.src = tracks[trackIdx];
+      bgm.load();
+      bgm.play().then(() => setOn(true)).catch(() => {});
+    });
+
+    // Coba langsung saat load
+    startPlayback();
+    window.addEventListener('load', startPlayback);
+
+    // Jika browser blokir, mulai di interaksi pertama (sekecil apa pun)
+    const gestureEvents = ['click', 'touchstart', 'keydown', 'scroll', 'pointermove', 'mousemove', 'wheel'];
+    const startOnGesture = () => {
+      if (startPlayback()) removeGestures();
+    };
+    const removeGestures = () => gestureEvents.forEach(ev => document.removeEventListener(ev, startOnGesture));
+    gestureEvents.forEach(ev => document.addEventListener(ev, startOnGesture, { passive: true }));
+
+    musicToggle.addEventListener('click', () => {
+      removeGestures();
+      if (bgm.paused) { bgm.play(); setOn(true); }
+      else { bgm.pause(); setOn(false); }
+    });
+
+    // ===== Count-up animation =====
+    const animateCount = (el) => {
+      const target = parseInt(el.dataset.count, 10);
+      const suffix = el.dataset.suffix || '';
+      const duration = 1500;
+      const start = performance.now();
+      const tick = (now) => {
+        const p = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.floor(eased * target) + (p < 1 ? '' : suffix);
+        if (p < 1) requestAnimationFrame(tick);
+        else el.textContent = target + suffix;
+      };
+      requestAnimationFrame(tick);
+    };
+    const counters = document.querySelectorAll('[data-count]');
+    const counterObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateCount(entry.target);
+          counterObs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.4 });
+    counters.forEach(c => counterObs.observe(c));
+
+    // ===== Scroll to top =====
+    const toTop = document.getElementById('toTop');
+    const toggleTop = () => toTop.classList.toggle('show', window.scrollY > 400);
+    window.addEventListener('scroll', toggleTop, { passive: true });
+    toggleTop();
+    toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // ===== Preloader =====
+    const preloader = document.getElementById('preloader');
+    const hidePreloader = () => {
+      if (!preloader || preloader.classList.contains('hidden')) return;
+      preloader.classList.add('hidden');
+      setTimeout(() => preloader.remove(), 600);
+    };
+    window.addEventListener('load', hidePreloader);
+    setTimeout(hidePreloader, 1500);
+
+    // ===== FX: particles, parallax, bee cursor, 3D tilt =====
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    if (!reduceMotion) {
+      const pLayer = document.createElement('div');
+      pLayer.className = 'fx-particles';
+      document.body.appendChild(pLayer);
+      const pIcons = ['💛', '✦', '🐝', '✧'];
+      setInterval(() => {
+        const s = document.createElement('span');
+        s.className = 'fx-particle';
+        s.textContent = pIcons[Math.floor(Math.random() * pIcons.length)];
+        s.style.left = (Math.random() * 100) + 'vw';
+        s.style.fontSize = (12 + Math.random() * 14) + 'px';
+        s.style.animationDuration = (5 + Math.random() * 4) + 's';
+        pLayer.appendChild(s);
+        setTimeout(() => s.remove(), 9000);
+      }, 450);
+
+      const heroImg = document.querySelector('.hero-image');
+      const charWrap = document.querySelector('.character-wrap');
+      const heroContent = document.querySelector('.hero-content');
+      if (heroImg) {
+        window.addEventListener('mousemove', (e) => {
+          const dx = (e.clientX / window.innerWidth - 0.5);
+          const dy = (e.clientY / window.innerHeight - 0.5);
+          heroImg.style.transform = 'translate(' + (dx * 18) + 'px,' + (dy * 18) + 'px)';
+          if (charWrap) charWrap.style.transform = 'translate(' + (dx * 32) + 'px,' + (dy * 32) + 'px)';
+          if (heroContent) heroContent.style.transform = 'translate(' + (dx * -10) + 'px,' + (dy * -10) + 'px)';
+        }, { passive: true });
+      }
+    }
+
+    if (!reduceMotion && canHover) {
+      const bee = document.createElement('div');
+      bee.className = 'cursor-bee';
+      bee.textContent = '🐝';
+      document.body.appendChild(bee);
+      let bx = window.innerWidth / 2, by = window.innerHeight / 2, tx = bx, ty = by;
+      window.addEventListener('mousemove', (e) => { tx = e.clientX; ty = e.clientY; }, { passive: true });
+      const beeLoop = () => {
+        bx += (tx - bx) * 0.18; by += (ty - by) * 0.18;
+        bee.style.transform = 'translate(' + bx + 'px,' + by + 'px) translate(-50%,-50%) rotate(' + ((tx - bx) * 4) + 'deg)';
+        requestAnimationFrame(beeLoop);
+      };
+      beeLoop();
+
+      let lastTrail = 0;
+      window.addEventListener('mousemove', (e) => {
+        const now = performance.now();
+        if (now - lastTrail < 60) return;
+        lastTrail = now;
+        const t = document.createElement('span');
+        t.className = 'cursor-trail';
+        t.textContent = '💛';
+        t.style.left = e.clientX + 'px';
+        t.style.top = e.clientY + 'px';
+        document.body.appendChild(t);
+        setTimeout(() => t.remove(), 800);
+      }, { passive: true });
+
+      const applyTilt = (sel, max) => {
+        document.querySelectorAll(sel).forEach(el => {
+          el.addEventListener('mousemove', (e) => {
+            const r = el.getBoundingClientRect();
+            const px = (e.clientX - r.left) / r.width - 0.5;
+            const py = (e.clientY - r.top) / r.height - 0.5;
+            el.style.transform = 'perspective(700px) rotateY(' + (px * max) + 'deg) rotateX(' + (-py * max) + 'deg)';
+          });
+          el.addEventListener('mouseleave', () => { el.style.transform = ''; });
+        });
+      };
+      applyTilt('.card', 10);
+      applyTilt('.photo', 8);
+    }
+
+    // ===== Scroll progress bar =====
+    const progressBar = document.getElementById('progressBar');
+    const updateProgress = () => {
+      const h = document.documentElement;
+      const max = h.scrollHeight - h.clientHeight;
+      const p = max > 0 ? h.scrollTop / max : 0;
+      progressBar.style.transform = 'scaleX(' + p + ')';
+    };
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+
+    // ===== Theme toggle =====
+    const themeToggle = document.getElementById('themeToggle');
+    const setTheme = (light) => {
+      document.body.classList.toggle('light', light);
+      themeToggle.textContent = light ? '☀️' : '🌙';
+      try { localStorage.setItem('cb-theme', light ? 'light' : 'dark'); } catch (e) {}
+    };
+    let savedTheme = null;
+    try { savedTheme = localStorage.getItem('cb-theme'); } catch (e) {}
+    setTheme(savedTheme === 'light');
+    themeToggle.addEventListener('click', () => setTheme(!document.body.classList.contains('light')));
+  </script>
+
+</body>
+</html>
